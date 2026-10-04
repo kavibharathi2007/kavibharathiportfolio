@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
 });
 
 const skills = [
-  { icon: Terminal, title: "Programming", items: ["Python", "C", "C++", "HTML", "SQL"] },
+  { icon: Terminal, title: "Programming", items: ["Python", "Java", "C", "C++", "HTML", "SQL"] },
   { icon: Shield, title: "Cyber Security", items: ["Network Security", "Secure Coding", "Vulnerability Assessment", "Security Fundamentals"] },
   { icon: Globe, title: "Web Development", items: ["HTML5", "CSS3", "Responsive Design"] },
   { icon: Code2, title: "Tools", items: ["GitHub", "VS Code", "Canva", "Hack The Box", "TryHackMe", "Nmap", "Kali Linux"] },
@@ -159,13 +159,13 @@ const projects = [
 ];
 
 const achievements = [
+  { value: "OWASP", label: "Student of SREC OWASP Chapter" },
   { value: "25", label: "SIH Top Finalist" },
   { value: "🥇", label: "State-Level Throwball Winner" },
   { value: "🏆", label: "College-Level Throwball Winner" },
   { value: "8+", label: "Certifications Earned" },
   { value: "Cisco", label: "Cisco Networking Certification — Cisco Networking Academy" },
   { value: "Cisco", label: "Cisco Junior Cyber Analyst Certificate — Cisco Networking Academy" },
-  { value: "OWASP", label: "Student of SREC OWASP Chapter" },
 ];
 
 const navLinks = [
