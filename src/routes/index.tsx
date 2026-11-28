@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { useForm } from "@formspree/react";
 import {
-  Shield, Code2, Network, Lock, Github, Linkedin, Mail, Phone, Download,
+  Shield, Code2, Network, Lock, Github, Linkedin, Mail, Download,
   ArrowRight, ExternalLink, Award, GraduationCap, Briefcase, Sparkles,
   Terminal, Database, Globe, Cpu, Eye, Trophy, Languages, Palette,
   Send, MapPin, ChevronDown, BookOpen, Lightbulb, Zap, FolderOpen, X,
@@ -757,7 +757,6 @@ function Contact() {
           <div className="space-y-5">
             {[
               { icon: Mail, label: "Email", value: "Kavibharathi.71382402060@sritcbe.ac.in", href: "mailto:Kavibharathi.71382402060@sritcbe.ac.in" },
-              { icon: Phone, label: "Phone", value: "+91 6385594877", href: "tel:+916385594877" },
               { icon: MapPin, label: "Location", value: "Coimbatore, India" },
               { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/kavibharathi", href: "#" },
               { icon: Github, label: "GitHub", value: "github.com/kavibharathi2007", href: GITHUB_URL },
