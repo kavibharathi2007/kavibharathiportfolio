@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
+import { useForm } from "@formspree/react";
 import {
-  Shield, Code2, Network, Lock, Github, Linkedin, Mail, Download,
+  Shield, Code2, Network, Lock, Github, Linkedin, Mail, Phone, Download,
   ArrowRight, ExternalLink, Award, GraduationCap, Briefcase, Sparkles,
   Terminal, Database, Globe, Cpu, Eye, Trophy, Languages, Palette,
-  ChevronDown, BookOpen, Lightbulb, Zap, FolderOpen, X,
+  Send, MapPin, ChevronDown, BookOpen, Lightbulb, Zap, FolderOpen, X,
 } from "lucide-react";
 
 import studentPhoto from "@/assets/student-photo-2.jpg.asset.json";
@@ -132,6 +133,8 @@ const otherCertifications = [
 
 
 const GITHUB_URL = "https://github.com/kavibharathi2007";
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mljrpzna";
+const FORMSPREE_FORM_ID = FORMSPREE_ENDPOINT.split("/").pop() ?? "mljrpzna";
 
 const internships = [
   { role: "Cyber Security Intern", org: "Code Alpha", desc: "Secure coding, networking fundamentals, vulnerability awareness, and system protection.", repo: "https://github.com/kavibharathi2007" },
@@ -171,6 +174,7 @@ const navLinks = [
   { href: "#education", label: "Education" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
+  { href: "#contact", label: "Contact" },
 ];
 
 function Portfolio() {
@@ -188,6 +192,7 @@ function Portfolio() {
       <Experience />
       <Projects />
       <Achievements />
+      <Contact />
       <Footer />
     </div>
   );
@@ -209,6 +214,7 @@ function Nav() {
             </a>
           ))}
         </span>
+        <a href="#contact" className="ml-1 rounded-full bg-primary px-3 py-1.5 font-semibold text-primary-foreground hover:opacity-90 transition">Hire Me</a>
       </nav>
     </header>
   );
@@ -252,6 +258,7 @@ function Hero() {
           <div className="flex flex-wrap gap-3 pt-2">
             <a href={resumeAsset.url} download="Kavibharathi-S-Resume.png" target="_blank" rel="noopener noreferrer" className="btn-cyber"><Download className="size-4" /> Download Resume</a>
             <a href="#projects" className="btn-ghost-cyber">View Projects <ArrowRight className="size-4" /></a>
+            <a href="#contact" className="btn-ghost-cyber">Contact Me</a>
           </div>
           <div className="flex items-center gap-3 pt-3">
             {[
@@ -729,6 +736,101 @@ function Extras() {
         </div>
       </div>
     </section>
+  );
+}
+
+function Contact() {
+  const [state, handleSubmit] = useForm(FORMSPREE_FORM_ID);
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+
+  useEffect(() => {
+    if (state.succeeded) {
+      setForm({ name: "", email: "", subject: "", message: "" });
+    }
+  }, [state.succeeded]);
+
+  return (
+    <section id="contact" className="relative px-6 py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader kicker="08 — Contact" title="Let's Build Something Amazing Together" sub="Have an idea, opportunity, or want to collaborate? Drop a message." />
+        <div className="glass grid gap-10 rounded-3xl p-8 md:p-12 lg:grid-cols-[1fr_1.2fr]">
+          <div className="space-y-5">
+            {[
+              { icon: Mail, label: "Email", value: "Kavibharathi.71382402060@sritcbe.ac.in", href: "mailto:Kavibharathi.71382402060@sritcbe.ac.in" },
+              { icon: Phone, label: "Phone", value: "+91 6385594877", href: "tel:+916385594877" },
+              { icon: MapPin, label: "Location", value: "Coimbatore, India" },
+              { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/kavibharathi", href: "#" },
+              { icon: Github, label: "GitHub", value: "github.com/kavibharathi2007", href: GITHUB_URL },
+            ].map(({ icon: Icon, label, value, href }) => {
+              const C: any = href ? "a" : "div";
+              return (
+                <C key={label} href={href} className="flex items-center gap-4 rounded-2xl border border-border/60 bg-ocean-deep/40 p-4 hover:border-primary/60 transition">
+                  <div className="flex size-10 items-center justify-center rounded-xl bg-primary/15 text-primary icon-touch">
+                    <Icon className="size-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{label}</p>
+                    <p className="truncate text-sm font-medium">{value}</p>
+                  </div>
+                </C>
+              );
+            })}
+          </div>
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-4"
+          >
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field name="name" label="Name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} />
+              <Field name="email" label="Email" type="email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} />
+            </div>
+            <Field name="subject" label="Subject" value={form.subject} onChange={(v) => setForm({ ...form, subject: v })} />
+            <div>
+              <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Message</label>
+              <textarea
+                name="message"
+                required
+                rows={5}
+                maxLength={1000}
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-border/60 bg-input px-4 py-3 text-sm outline-none focus:border-primary/70 transition"
+              />
+            </div>
+            {state.succeeded && (
+              <div aria-live="polite" className="rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm text-primary">
+                Message sent successfully! I'll get back to you soon.
+              </div>
+            )}
+            {state.errors && (
+              <div aria-live="polite" className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive-foreground">
+                Something went wrong. Please try again later.
+              </div>
+            )}
+            <button type="submit" disabled={state.submitting} className="btn-cyber w-full justify-center">
+              {state.submitting ? "Sending..." : "Send Message"} <Send className="size-4" />
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Field({ name, label, value, onChange, type = "text" }: { name: string; label: string; value: string; onChange: (v: string) => void; type?: string }) {
+  return (
+    <div>
+      <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{label}</label>
+      <input
+        name={name}
+        required
+        type={type}
+        maxLength={255}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="mt-1 w-full rounded-xl border border-border/60 bg-input px-4 py-3 text-sm outline-none focus:border-primary/70 transition"
+      />
+    </div>
   );
 }
 
