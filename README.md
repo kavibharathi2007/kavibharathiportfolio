@@ -11,9 +11,7 @@ This is me **Live app**: https://kavibharathiportfolio.lovable.app
 
 Email: [Kavibharathi.71382402060@sritcbe.ac.in](mailto:Kavibharathi.71382402060@sritcbe.ac.in)
 
-LinkedIn
-
-GitHub
+LinkedIn, Github, E-Mail, X.com, Reddit
 
 ---
 
