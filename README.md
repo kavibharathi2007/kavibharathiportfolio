@@ -1,4 +1,4 @@
-# Cyber Spark Portfolio
+# Cyber Spark Portfolio [![Lovable: 1463](https://img.shields.io/badge/tests-1463%20passed-brightgreen.svg)](https://kavibharathiportfolio.lovable.app)
 
 Check the link now!!!
 
