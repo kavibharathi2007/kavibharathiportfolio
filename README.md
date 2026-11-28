@@ -1,5 +1,8 @@
 # Cyber Spark Portfolio
 
+
+![kavibharathiportfolio](./portfolio.png)
+
 I checked the portfolio you referenced. It uses a modern single-page layout with a hero section, smooth scrolling, skills cards, timeline, projects showcase, achievements, and contact form. ([dharshini-portfolio.netlify.app][1])
 
 Use this detailed prompt in Bolt, Lovable, Framer AI, or any AI website builder:
