@@ -10,6 +10,9 @@ import {
 
 import studentPhoto from "@/assets/student-photo-2.jpg.asset.json";
 import resumeAsset from "@/assets/resume.png.asset.json";
+import srecCyberWeek from "@/assets/community/srec-cyber-week.png.asset.json";
+import dcgCommunityWorkshop from "@/assets/community/dcg-community-workshop.png.asset.json";
+import acmComputeAttendees from "@/assets/community/acm-compute-attendees.png.asset.json";
 import { ParticleField } from "@/components/ParticleField";
 import { SparkField } from "@/components/SparkField";
 import { CursorGlow } from "@/components/CursorGlow";
@@ -145,6 +148,12 @@ const internships = [
 
 const projects = [
   {
+    title: "RuViewCy-Secure",
+    tag: "Camera-Free Imaging · Wave Sensing",
+    desc: "Explores camera-free image capture by interpreting reflected waves to reconstruct a scene, without relying on a conventional camera.",
+    stack: ["Wireless Sensing", "Signal Processing", "Cyber Security"],
+  },
+  {
     title: "INK A BOT",
     tag: "Smart India Hackathon — Top 25",
     desc: "An environmental sustainability solution that converts air pollutants into usable ink through integrated hardware and software.",
@@ -155,6 +164,42 @@ const projects = [
     tag: "Accessibility",
     desc: "A real-time communication bridge for the deaf community using computer vision and machine learning.",
     stack: ["Python", "Machine Learning", "Computer Vision"],
+  },
+];
+
+const communityHighlights = [
+  {
+    folder: "SREC OWASP CHAPTER",
+    title: "Student of SREC OWASP Chapter",
+    image: srecCyberWeek.url,
+    alt: "SREC OWASP Chapter Cyber Week group photo at Sri Ramakrishna Engineering College",
+    featured: true,
+    notes: [
+      "A Cyber Week gathering hosted by the SREC OWASP Chapter at Sri Ramakrishna Engineering College.",
+      "A highlight from my campus cybersecurity community experience.",
+    ],
+  },
+  {
+    folder: "DCG COMMUNITY",
+    title: "DCG COMMUNITY MEMBER",
+    image: dcgCommunityWorkshop.url,
+    alt: "Community members gathered at the DCG91422 workshop",
+    featured: false,
+    notes: [
+      "A community snapshot from the DCG91422 Workshop.",
+      "A memorable gathering centered on shared interests and connection.",
+    ],
+  },
+  {
+    folder: "ACM COMPUTE",
+    title: "ACM COMPUTE ATTENDEE",
+    image: acmComputeAttendees.url,
+    alt: "Attendees gathered for ACM Compute",
+    featured: false,
+    notes: [
+      "A group gathering at ACM Compute with fellow attendees.",
+      "A memorable moment connecting around the computing community.",
+    ],
   },
 ];
 
@@ -174,6 +219,7 @@ const navLinks = [
   { href: "#education", label: "Education" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
+  { href: "#community", label: "Community" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -191,6 +237,7 @@ function Portfolio() {
       <Certifications />
       <Experience />
       <Projects />
+      <CommunityHighlights />
       <Achievements />
       <Contact />
       <Footer />
@@ -323,6 +370,9 @@ function About() {
             </p>
             <p>
               My professional foundation is built on diverse hands-on internships spanning Cyber Security, Python Development, and Full-Stack Web Technologies. These experiences, coupled with my active participation in hackathons and impactful projects, have honed my ability to solve complex problems under pressure. Currently, I am deepening my expertise in Ethical Hacking, Network Security, and Full-Stack Development.
+            </p>
+            <p>
+              I am the <strong className="font-semibold text-foreground">Founder of NEWGEN TECH COMMUNITY</strong>.
             </p>
             <p>
               Beyond the keyboard, I am a lifelong learner who values discipline and creativity. Whether I am competing in Throwball, practicing Pencil Art, or sharpening my focus through Typewriting and puzzle-solving, I bring the same level of persistence and attention to detail to my technical work.
@@ -673,11 +723,57 @@ function Projects() {
   );
 }
 
+function CommunityHighlights() {
+  return (
+    <section id="community" className="relative px-6 py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader
+          kicker="07 — Community"
+          title="Community Highlights"
+          sub="Community proof and event memories."
+        />
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {communityHighlights.map((highlight) => (
+            <article
+              key={highlight.title}
+              className={`glass glass-hover overflow-hidden rounded-3xl ${highlight.featured ? "ring-1 ring-primary/50" : ""}`}
+            >
+              <div className="flex items-center justify-between gap-3 px-6 pt-6">
+                <div className="flex min-w-0 items-center gap-2 text-primary">
+                  <FolderOpen className="size-4 shrink-0" />
+                  <span className="truncate font-mono text-xs uppercase tracking-widest">{highlight.folder}</span>
+                </div>
+                {highlight.featured && (
+                  <span className="shrink-0 rounded-full border border-primary/40 bg-primary/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-primary">
+                    Featured
+                  </span>
+                )}
+              </div>
+              <h3 className="px-6 pt-3 font-display text-lg font-bold">{highlight.title}</h3>
+              <img
+                src={highlight.image}
+                alt={highlight.alt}
+                loading="lazy"
+                className="mt-4 h-56 w-full bg-background/60 object-contain"
+              />
+              <div className="space-y-2 px-6 pb-6 pt-4">
+                {highlight.notes.map((note) => (
+                  <p key={note} className="text-sm leading-relaxed text-muted-foreground">{note}</p>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Achievements() {
   return (
     <section className="relative px-6 py-24">
       <div className="mx-auto max-w-6xl">
-        <SectionHeader kicker="07 — Highlights" title="Achievements" />
+        <SectionHeader kicker="08 — Highlights" title="Achievements" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {achievements.map((a) => (
             <div key={a.label} className="glass glass-hover rounded-2xl p-6 text-center">
