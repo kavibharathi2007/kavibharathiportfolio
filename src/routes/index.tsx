@@ -13,6 +13,7 @@ import resumeAsset from "@/assets/resume.png.asset.json";
 import srecCyberWeek from "@/assets/community/srec-cyber-week.png.asset.json";
 import dcgCommunityWorkshop from "@/assets/community/dcg-community-workshop.png.asset.json";
 import acmComputeAttendees from "@/assets/community/acm-compute-attendees.png.asset.json";
+import rosClubHardware from "@/assets/community/ros-club-hardware-incubation.png.asset.json";
 import { ParticleField } from "@/components/ParticleField";
 import { SparkField } from "@/components/SparkField";
 import { CursorGlow } from "@/components/CursorGlow";
@@ -167,6 +168,11 @@ const projects = [
   },
 ];
 
+const paperWorks = [
+  { title: "Self-Healing Cybersecurity Systems" },
+  { title: "Conversion of Polluted Air into Usable Ink by an Automatic Robot" },
+];
+
 const communityHighlights = [
   {
     folder: "SREC OWASP CHAPTER",
@@ -201,6 +207,17 @@ const communityHighlights = [
       "A memorable moment connecting around the computing community.",
     ],
   },
+  {
+    folder: "ROS CLUB",
+    title: "Member of ROS Club — On the Way to Hardware Incubation",
+    image: rosClubHardware.url,
+    alt: "Robotics hardware workspace with prototype equipment and computers",
+    featured: false,
+    notes: [
+      "A ROS Club hardware workspace featuring computers and prototype equipment.",
+      "A step toward hardware incubation through hands-on robotics work.",
+    ],
+  },
 ];
 
 const achievements = [
@@ -219,6 +236,7 @@ const navLinks = [
   { href: "#education", label: "Education" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
+  { href: "#papers", label: "Papers" },
   { href: "#community", label: "Community" },
   { href: "#contact", label: "Contact" },
 ];
@@ -237,6 +255,7 @@ function Portfolio() {
       <Certifications />
       <Experience />
       <Projects />
+      <ResearchPapers />
       <CommunityHighlights />
       <Achievements />
       <Contact />
@@ -364,15 +383,15 @@ function About() {
         <SectionHeader kicker="01 — About" title="About Me" />
         <div className="glass grid gap-8 rounded-3xl p-8 md:p-12 lg:grid-cols-[1.2fr_1fr]">
           <div className="space-y-4 text-muted-foreground leading-relaxed">
+            <p className="text-xl font-black text-foreground sm:text-2xl">
+              Founder of NEWGEN TECH COMMUNITY
+            </p>
             <p>
               I am <span className="text-foreground font-semibold">Kavibharathi S</span>, a Computer Science and Engineering student at
               Sri Ramakrishna Institute of Technology, Coimbatore. Driven by a passion for building secure and scalable digital solutions, I specialize in the intersection of <span className="text-foreground font-semibold">Cyber Security, Software Development, and Networking</span>.
             </p>
             <p>
               My professional foundation is built on diverse hands-on internships spanning Cyber Security, Python Development, and Full-Stack Web Technologies. These experiences, coupled with my active participation in hackathons and impactful projects, have honed my ability to solve complex problems under pressure. Currently, I am deepening my expertise in Ethical Hacking, Network Security, and Full-Stack Development.
-            </p>
-            <p>
-              I am the <strong className="font-semibold text-foreground">Founder of NEWGEN TECH COMMUNITY</strong>.
             </p>
             <p>
               Beyond the keyboard, I am a lifelong learner who values discipline and creativity. Whether I am competing in Throwball, practicing Pencil Art, or sharpening my focus through Typewriting and puzzle-solving, I bring the same level of persistence and attention to detail to my technical work.
@@ -723,12 +742,49 @@ function Projects() {
   );
 }
 
+function ResearchPapers() {
+  return (
+    <section id="papers" className="relative px-6 py-24">
+      <div className="mx-auto max-w-5xl">
+        <SectionHeader
+          kicker="07 — Research"
+          title="Paper Presentations"
+          sub="Both papers were selected for CHRIST Paper Presentation 2026."
+        />
+        <article className="glass mx-auto max-w-4xl rounded-3xl p-6 sm:p-8">
+          <div className="flex items-center gap-4 border-b border-border/60 pb-5">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <FolderOpen className="size-6" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <h3 className="font-display text-lg font-bold">PAPER PRESENTATIONS</h3>
+              <p className="mt-1 font-mono text-xs text-muted-foreground">CHRIST · 2026</p>
+            </div>
+            <Award className="size-6 shrink-0 text-primary" />
+          </div>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {paperWorks.map((paper, index) => (
+              <div key={paper.title} className="rounded-2xl border border-primary/20 bg-primary/5 p-5">
+                <p className="font-mono text-xs text-primary">PAPER {String(index + 1).padStart(2, "0")}</p>
+                <h4 className="mt-3 font-display text-base font-semibold leading-relaxed">{paper.title}</h4>
+                <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+                  Selected for CHRIST Paper Presentation 2026
+                </p>
+              </div>
+            ))}
+          </div>
+        </article>
+      </div>
+    </section>
+  );
+}
+
 function CommunityHighlights() {
   return (
     <section id="community" className="relative px-6 py-24">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
-          kicker="07 — Community"
+          kicker="08 — Community"
           title="Community Highlights"
           sub="Community proof and event memories."
         />
@@ -773,7 +829,7 @@ function Achievements() {
   return (
     <section className="relative px-6 py-24">
       <div className="mx-auto max-w-6xl">
-        <SectionHeader kicker="08 — Highlights" title="Achievements" />
+        <SectionHeader kicker="09 — Highlights" title="Achievements" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {achievements.map((a) => (
             <div key={a.label} className="glass glass-hover rounded-2xl p-6 text-center">
